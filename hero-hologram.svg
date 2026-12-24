@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="30" y1="40" x2="920" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#343b41"/>
+      <stop offset=".48" stop-color="#737b7f"/>
+      <stop offset="1" stop-color="#30363b"/>
+    </linearGradient>
+    <linearGradient id="horizon" x1="480" y1="140" x2="480" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fbf4e7" stop-opacity=".04"/>
+      <stop offset=".54" stop-color="#e6d2a4" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#f8f2e7" stop-opacity=".02"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffdf7"/>
+      <stop offset=".48" stop-color="#e9d8ae"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".055"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="matrix(0 242 -242 0 480 356)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6e5bb" stop-opacity=".27"/>
+      <stop offset=".55" stop-color="#c5d2d7" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#d5b97f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="window-grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0v56" stroke="#fff" stroke-opacity=".09"/>
+    </pattern>
+    <filter id="soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="small-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .holo-orbit {
+        transform-box: view-box;
+        transform-origin: 480px 340px;
+        animation: holo-orbit 48s linear infinite;
+      }
+      .holo-orbit-card {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: holo-counter-orbit 48s linear infinite;
+      }
+      .holo-icon-label {
+        fill: #12384d;
+        text-anchor: middle;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .1px;
+      }
+      .holo-icon-label-long { font-size: 11px; letter-spacing: 0; }
+      @keyframes holo-orbit {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes holo-counter-orbit {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(-360deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .holo-orbit, .holo-orbit-card { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="960" height="720" fill="url(#glass)"/>
+  <rect width="960" height="720" fill="url(#window-grid)"/>
+  <path d="M0 0h228v478H0zm732 0h228v478H732z" fill="#14191c" fill-opacity=".12"/>
+  <path d="M226 0v480M734 0v480M82 0v454M875 0v454" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
+  <path d="M0 454h960" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+
+  <g fill="#1e2529" fill-opacity=".42">
+    <path d="M0 377h62v103H0zm75-53h46v156H75zm53 24h72v132h-72zm611 28h59v104h-59zm70-73h54v177h-54zm62 49h59v128h-59z"/>
+  </g>
+  <g stroke="#f4e6c6" stroke-opacity=".17">
+    <path d="M14 393h18m-18 17h18m-18 17h18M89 340h15m-15 17h15m-15 17h15m-15 17h15m-15 17h15m-15 17h15m-15 17h15M145 367h17m-17 17h17m-17 17h17m-17 17h17m-17 17h17M757 393h18m-18 17h18m-18 17h18m-18 17h18M810 324h18m-18 17h18m-18 17h18m-18 17h18m-18 17h18m-18 17h18m-18 17h18m-18 17h18M887 369h18m-18 17h18m-18 17h18m-18 17h18m-18 17h18"/>
+  </g>
+  <rect y="120" width="960" height="510" fill="url(#horizon)"/>
+  <ellipse cx="480" cy="364" rx="270" ry="260" fill="url(#core)"/>
+
+  <g stroke="url(#metal)" filter="url(#soft-glow)">
+    <circle cx="480" cy="340" r="206" stroke-opacity=".72" stroke-width="2"/>
+    <circle cx="480" cy="340" r="186" stroke-opacity=".3"/>
+    <ellipse cx="480" cy="594" rx="350" ry="47" stroke-opacity=".8" stroke-width="2"/>
+    <ellipse cx="480" cy="594" rx="284" ry="31" stroke-opacity=".64"/>
+    <ellipse cx="480" cy="594" rx="218" ry="17" stroke-opacity=".44"/>
+    <path d="M480 116v54m0 341v72M255 340h60m330 0h60" stroke-opacity=".36"/>
+  </g>
+  <path d="M480 164v382" stroke="#fff" stroke-opacity=".14" stroke-dasharray="3 11"/>
+
+  <g class="holo-orbit">
+    <g transform="translate(161 283) rotate(-8 69 57)">
+      <g class="holo-orbit-card">
+        <g filter="url(#small-glow)">
+          <rect width="138" height="114" rx="21" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
+          <path d="M39 68a30 30 0 0 1 60 0v7H39zm-7 8h74v9H32zm42-39v28m-18-19v19m36-19v19" stroke="url(#metal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text class="holo-icon-label" x="69" y="19">HSEQ</text>
+      </g>
+    </g>
+    <g transform="translate(292 75) rotate(7 63 48)">
+      <g class="holo-orbit-card">
+        <g filter="url(#small-glow)">
+          <rect width="126" height="96" rx="20" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".74" stroke-width="2"/>
+          <path d="m31 66 18-21 15 11 31-31M80 25h15v15" stroke="url(#metal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text class="holo-icon-label holo-icon-label-long" x="63" y="19" textLength="108" lengthAdjust="spacingAndGlyphs">PRODUCTIVIDAD</text>
+      </g>
+    </g>
+    <g transform="translate(540 68) rotate(8 65 55)">
+      <g class="holo-orbit-card">
+        <g filter="url(#small-glow)">
+          <rect width="130" height="110" rx="21" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
+          <path d="m66 24 31 12v22c0 20-12 33-31 43-19-10-31-23-31-43V36z" stroke="url(#metal)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M66 42v31m-14-15h28" stroke="url(#metal)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <text class="holo-icon-label" x="65" y="19">PREVENCIÓN</text>
+      </g>
+    </g>
+    <g transform="translate(664 290) rotate(-7 66 50)">
+      <g class="holo-orbit-card">
+        <g filter="url(#small-glow)">
+          <rect width="132" height="100" rx="20" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
+          <path d="M28 52s14-22 38-22 38 22 38 22-14 22-38 22-38-22-38-22z" stroke="url(#metal)" stroke-width="3"/>
+          <circle cx="66" cy="52" r="10" stroke="url(#metal)" stroke-width="3"/>
+        </g>
+        <text class="holo-icon-label" x="66" y="19">SALUD VISUAL</text>
+      </g>
+    </g>
+    <g transform="translate(288 505) rotate(7 67 52)">
+      <g class="holo-orbit-card">
+        <g filter="url(#small-glow)">
+          <rect width="134" height="104" rx="20" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
+          <path d="M66 27c-22 0-39 16-39 36v13h78V63c0-20-17-36-39-36z" stroke="url(#metal)" stroke-width="3"/>
+          <path d="M66 27v49m-22-39 22 17 22-17" stroke="url(#metal)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <text class="holo-icon-label holo-icon-label-long" x="67" y="19" textLength="116" lengthAdjust="spacingAndGlyphs">COLABORADORES</text>
+      </g>
+    </g>
+    <g transform="translate(537 506) rotate(-7 68 51)">
+      <g class="holo-orbit-card">
+        <g filter="url(#small-glow)">
+          <rect width="136" height="102" rx="20" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
+          <path d="M68 76S32 55 32 39c0-19 24-23 36-7 12-16 36-12 36 7 0 16-36 37-36 37z" stroke="url(#metal)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M40 52h15l7-12 10 24 8-12h14" stroke="url(#metal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text class="holo-icon-label" x="68" y="19">BIENESTAR</text>
+      </g>
+    </g>
+  </g>
+
+  <path d="M116 649h728" stroke="#fff" stroke-opacity=".14"/>
+  <path d="M172 675h616" stroke="#e9d5a5" stroke-opacity=".16"/>
+</svg>
