@@ -2,12 +2,15 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const publicDirectory = path.join(__dirname, "public");
+const buildDirectory = path.join(__dirname, "dist");
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
+  ".jpeg": "image/jpeg",
+  ".jpg": "image/jpeg",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
   ".svg": "image/svg+xml",
 };
 
@@ -20,8 +23,8 @@ function resolvePublicFile(urlPath) {
   }
 
   const requestedPath = pathname === "/" ? "index.html" : pathname.slice(1);
-  const filePath = path.resolve(publicDirectory, requestedPath);
-  if (!filePath.startsWith(`${publicDirectory}${path.sep}`) && filePath !== path.join(publicDirectory, "index.html")) {
+  const filePath = path.resolve(buildDirectory, requestedPath);
+  if (!filePath.startsWith(`${buildDirectory}${path.sep}`) && filePath !== path.join(buildDirectory, "index.html")) {
     return null;
   }
 
@@ -37,7 +40,7 @@ const server = http.createServer((request, response) => {
   }
 
   fs.stat(filePath, (error, stats) => {
-    const resolvedPath = !error && stats.isFile() ? filePath : path.join(publicDirectory, "index.html");
+    const resolvedPath = !error && stats.isFile() ? filePath : path.join(buildDirectory, "index.html");
     fs.readFile(resolvedPath, (readError, content) => {
       if (readError) {
         response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
