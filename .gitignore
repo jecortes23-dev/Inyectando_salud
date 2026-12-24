@@ -1,0 +1,7 @@
+node_modules/
+dist/
+
+# skills:start
+/.agents/skills/design-taste-frontend
+/.claude/skills/design-taste-frontend
+# skills:end
