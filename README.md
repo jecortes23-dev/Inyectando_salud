@@ -2,13 +2,22 @@
 
 Sitio corporativo y prototipo navegable de una plataforma empresarial de bienestar para HSEQ, Recursos Humanos, colaboradores y el equipo de INYECTANDO SALUD.
 
-La portada sigue la composición de la referencia visual: escena holográfica a ancho completo, titular con relleno fotográfico y accesos superpuestos para empresas. La escena y el titular se sirven como recursos locales en `public/hero-reference-scene.jpg` y `public/hero-title-texture.png`.
+La portada sigue la composición de la referencia visual: escena holográfica a ancho completo, titular con relleno fotográfico y accesos superpuestos para empresas. Los recursos de la portada están organizados en `public/images/hero/`.
 
 La navegación organiza el contenido en Inicio, Soluciones HSEQ, Soluciones RRHH, Servicios, Empresas, Portal privado, Conocimiento y Contacto. Las secciones reúnen el portafolio, la experiencia de jornada, los modelos de operación, indicadores, cumplimiento y la ruta de implementación.
 
 ## Requisitos
 
 - Node.js 18 o superior
+
+## Estructura del proyecto
+
+- `src/`: aplicación React y componentes. Las fotos de las tarjetas están en `src/assets/images/audiences/`.
+- `public/css/`: estilos del sitio.
+- `public/images/brand/`: logotipo, wordmark y holograma de marca.
+- `public/images/hero/`: recursos de portada.
+- `public/images/products/`: imágenes de productos.
+- `.github/workflows/`: compilación y publicación automática en GitHub Pages.
 
 ## Ejecutar localmente
 

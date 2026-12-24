@@ -726,7 +726,7 @@ a:focus-visible, button:focus-visible { outline-color: #9c7840; }
   width: fit-content;
   max-width: 100%;
   color: transparent;
-  background-image: url("./hero-hologram.svg");
+  background-image: url("../images/hero/hologram.svg");
   background-size: 680px 510px;
   background-position: 49% 46%;
   background-clip: text;
