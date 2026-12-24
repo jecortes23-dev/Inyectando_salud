@@ -27,6 +27,10 @@ npm start
 
 `npm start` genera el directorio `dist` y lo sirve en [http://localhost:3000](http://localhost:3000). También puedes ejecutar `npm run build` para compilar sin iniciar el servidor.
 
+## Publicación en GitHub Pages
+
+El sitio se publica en [https://jecortes23-dev.github.io/Inyectando_salud/](https://jecortes23-dev.github.io/Inyectando_salud/) mediante GitHub Actions. Cada actualización en `main` compila el proyecto y publica `dist`; también se puede iniciar el flujo manualmente desde la pestaña Actions.
+
 Los cuatro portales contienen datos ilustrativos y acciones de demostración. No hay cuentas, persistencia, reservas reales ni captura de datos personales en esta versión. La sección de productos muestra siete artículos a $77.000 cada uno. El carrito aplica $277.000 al agregar una unidad de cada producto facial y $197.000 por tres unidades capilares combinadas; no se procesan pedidos ni pagos.
 
 ## Alcance responsable

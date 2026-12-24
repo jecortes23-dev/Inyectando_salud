@@ -3,6 +3,8 @@ import rrhhTeamPhoto from "./Colleagues_collaborating_in_mode…_656ee14d.jpg";
 import sgSstTeamPhoto from "./Team_reviewing_safety_standards_863550ac.jpg";
 import hseqTeamPhoto from "./Workers_wearing_safety_gear_aade1545.jpg";
 
+const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 const services = [
   {
     icon: "◉",
@@ -51,7 +53,7 @@ const products = [
     category: "Capilar",
     size: "500 ml",
     description: "Con té verde, cebolla morada, romero, jengibre, canela, café y clavo. Limpia suavemente y ayuda a fortalecer y revitalizar el cabello.",
-    image: "/products/growth-shampoo.jpeg",
+    image: publicAsset("products/growth-shampoo.jpeg"),
     price: PRODUCT_UNIT_PRICE,
   },
   {
@@ -60,7 +62,7 @@ const products = [
     category: "Capilar",
     size: "500 ml",
     description: "Con cebolla morada, romero, jengibre y aceite de burití. Nutre, fortalece la fibra capilar y ayuda a reparar y revitalizar. Libre de sal y parabenos.",
-    image: "/products/hair-mask-repair.jpeg",
+    image: publicAsset("products/hair-mask-repair.jpeg"),
     price: PRODUCT_UNIT_PRICE,
   },
   {
@@ -69,7 +71,7 @@ const products = [
     category: "Facial",
     size: "120 g",
     description: "Enriquecido con aceite de zanahoria, pepita de uva y aloe vera. Su fórmula ligera ayuda a proteger e hidratar la piel.",
-    image: "/products/sunscreen-spf50.jpeg",
+    image: publicAsset("products/sunscreen-spf50.jpeg"),
     price: PRODUCT_UNIT_PRICE,
   },
   {
@@ -78,7 +80,7 @@ const products = [
     category: "Facial",
     size: "200 g",
     description: "Con aloe vera y vitamina E. Ayuda a limpiar y equilibrar la piel, aportando hidratación y una sensación suave.",
-    image: "/products/white-clay-mask.jpeg",
+    image: publicAsset("products/white-clay-mask.jpeg"),
     price: PRODUCT_UNIT_PRICE,
   },
   {
@@ -87,7 +89,7 @@ const products = [
     category: "Facial",
     size: "25 ml",
     description: "Con elastina, colágeno, aceites nutritivos, cafeína y vitamina E. Ayuda a hidratar y refrescar la delicada zona del contorno de ojos.",
-    image: "/products/eye-contour.jpeg",
+    image: publicAsset("products/eye-contour.jpeg"),
     price: PRODUCT_UNIT_PRICE,
   },
   {
@@ -96,7 +98,7 @@ const products = [
     category: "Facial",
     size: "35 ml",
     description: "Con aloe vera, ayuda a hidratar y mejorar la apariencia de la piel, aportando una sensación de suavidad y frescura.",
-    image: "/products/aloe-serum.jpeg",
+    image: publicAsset("products/aloe-serum.jpeg"),
     price: PRODUCT_UNIT_PRICE,
   },
   {
@@ -105,7 +107,7 @@ const products = [
     category: "Facial",
     size: "250 ml",
     description: "Con extracto de arroz y activos naturales. Ayuda a hidratar, refrescar y mejorar la apariencia de la piel.",
-    image: "/products/rice-toner.jpeg",
+    image: publicAsset("products/rice-toner.jpeg"),
     price: PRODUCT_UNIT_PRICE,
   },
 ];
@@ -801,7 +803,7 @@ export default function App() {
             <circle cx="32" cy="19" r="3" />
             <path d="M32 22v18M32 27 12 31M32 27l20 4M19 30l-7 11M45 30l7 11M32 40 22 53M32 40l10 13" />
           </svg>
-          <img className="brand-wordmark" src="/inyectando-salud-wordmark.png" alt="INYECTANDO SALUD" width="852" height="67" />
+          <img className="brand-wordmark" src={publicAsset("inyectando-salud-wordmark.png")} alt="INYECTANDO SALUD" width="852" height="67" />
           <span className="brand-registered" aria-hidden="true">®</span>
         </a>
         <button
@@ -857,7 +859,7 @@ export default function App() {
             <Eyebrow>SERVICIOS DE SALUD Y SEGURIDAD OCUPACIONAL</Eyebrow>
             <h1 className="hero-title" aria-label="Bienestar corporativo">
               <span className="hero-title-image" aria-hidden="true">
-                <img className="hero-title-art" src="/hero-title-texture.png" alt="" width="590" height="148" />
+                <img className="hero-title-art" src={publicAsset("hero-title-texture.png")} alt="" width="590" height="148" />
               </span>
             </h1>
             <p className="hero-lead">Inyectando salud, un aplicativo perfecto para automatizar las tareas.</p>
@@ -873,9 +875,9 @@ export default function App() {
             </ul>
           </div>
           <div className="hero-visual">
-            <img className="hero-scene" src="/hero-hologram.svg" alt="Iconos holográficos de HSEQ, productividad, prevención, salud visual, colaboradores y bienestar." />
+            <img className="hero-scene" src={publicAsset("hero-hologram.svg")} alt="Iconos holográficos de HSEQ, productividad, prevención, salud visual, colaboradores y bienestar." />
             <div className="hero-logo-orb" aria-hidden="true">
-              <img className="hero-logo-image" src="/inyectando-salud-hologram.png" alt="" />
+              <img className="hero-logo-image" src={publicAsset("inyectando-salud-hologram.png")} alt="" />
             </div>
           </div>
         </section>
@@ -1135,7 +1137,7 @@ export default function App() {
 
         <section className="about-section section-wrap" id="nosotros">
           <div className="about-mark">
-            <img className="about-logo" src="/inyectando-salud-logo.png" alt="Emblema de INYECTANDO SALUD" width="820" height="647" />
+            <img className="about-logo" src={publicAsset("inyectando-salud-logo.png")} alt="Emblema de INYECTANDO SALUD" width="820" height="647" />
             <b>BIENESTAR<br />CON PROPÓSITO</b>
           </div>
           <div className="about-copy">
@@ -1175,7 +1177,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="footer-main section-wrap">
           <a className="brand brand-footer" href="#inicio">
-            <img className="brand-wordmark" src="/inyectando-salud-wordmark.png" alt="INYECTANDO SALUD" width="852" height="67" />
+            <img className="brand-wordmark" src={publicAsset("inyectando-salud-wordmark.png")} alt="INYECTANDO SALUD" width="852" height="67" />
           </a>
           <p>Bienestar que conecta<br />personas y empresas.</p>
           <a href="#portales">Conoce la plataforma <span aria-hidden="true">↗</span></a>
