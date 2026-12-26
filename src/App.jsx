@@ -737,6 +737,7 @@ export default function App() {
   const [toast, setToast] = useState("");
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState({});
+  const [contactVisible, setContactVisible] = useState(false);
   const dialogRef = useRef(null);
   const cartDialogRef = useRef(null);
   const toastTimer = useRef(null);
@@ -756,6 +757,18 @@ export default function App() {
       cartDialogRef.current.showModal();
     }
   }, [cartOpen]);
+
+  useEffect(() => {
+    const contactSection = document.querySelector("#contacto");
+    if (!contactSection) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setContactVisible(entry.isIntersecting);
+    });
+    observer.observe(contactSection);
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => () => window.clearTimeout(toastTimer.current), []);
 
@@ -1255,7 +1268,7 @@ export default function App() {
       </footer>
 
       <a
-        className="button floating-whatsapp"
+        className={`button floating-whatsapp${contactVisible ? " is-hidden" : ""}`}
         href={WHATSAPP_PROPOSAL_URL}
         target="_blank"
         rel="noopener noreferrer"

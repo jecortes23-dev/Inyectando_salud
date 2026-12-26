@@ -2669,6 +2669,15 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
   }
 }
 
+@media (max-width: 760px) {
+  .floating-whatsapp.is-hidden {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .floating-whatsapp,
   .floating-whatsapp::before { animation: none; }
