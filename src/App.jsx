@@ -45,6 +45,7 @@ const PRODUCT_UNIT_PRICE = 77000;
 const FACIAL_COMBO_PRICE = 277000;
 const HAIR_COMBO_PRICE = 197000;
 const WHATSAPP_NUMBER = "573228810342";
+const CONTACT_EMAIL = "johncorts@hotmail.com";
 const WHATSAPP_PROPOSAL_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, quiero solicitar una propuesta de bienestar para mi organización.")}`;
 const products = [
   {
@@ -1148,15 +1149,90 @@ export default function App() {
           <a className="about-link" href="#portales" aria-label="Explorar la plataforma">↗</a>
         </section>
 
-        <section className="contact-section section-wrap" id="contacto">
-          <div>
+        <section className="contact-section section-wrap" id="contacto" aria-labelledby="contact-title">
+          <div className="contact-intro">
             <Eyebrow>CONTACTO</Eyebrow>
-            <h2>Hablemos de bienestar<br /><span>para tu organización.</span></h2>
-            <p>Cuéntanos qué necesita tu equipo y conversemos sobre el alcance, la cobertura y los servicios que se puedan validar. También puedes encontrarnos en nuestras redes sociales.</p>
-          </div>
-          <div className="contact-actions">
-            <a className="button button-outline" href="#acceso-empresas">Ver accesos para empresas</a>
+            <h2 id="contact-title">Hablemos de bienestar<br /><span>para tu organización.</span></h2>
+            <p>Cuéntanos qué necesita tu equipo. Revisaremos tu mensaje y conversaremos sobre las opciones adecuadas para tu organización.</p>
+            <div className="contact-channel">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
+              <div>
+                <span>CANAL DIRECTO</span>
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              </div>
+            </div>
             <SocialLinks className="contact-social-links" />
+          </div>
+          <div className="contact-form-panel">
+            <div className="contact-form-heading">
+              <span className="contact-form-indicator" aria-hidden="true" />
+              <span>FORMULARIO DE CONTACTO</span>
+            </div>
+            <form
+              className="contact-form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const formData = new FormData(event.currentTarget);
+                const getValue = (name) => String(formData.get(name) ?? "").trim();
+                const fullName = getValue("name");
+                const email = getValue("email");
+                const organization = getValue("organization");
+                const interest = getValue("interest");
+                const message = getValue("message");
+                const subject = `Consulta web de ${fullName}`;
+                const body = [
+                  `Nombre: ${fullName}`,
+                  `Correo: ${email}`,
+                  `Organización: ${organization || "No indicada"}`,
+                  `Tema: ${interest}`,
+                  "",
+                  "Mensaje:",
+                  message,
+                ].join("\n");
+
+                window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+              }}
+            >
+              <label className="contact-field">
+                <span>Nombre</span>
+                <input autoComplete="name" name="name" placeholder="Tu nombre" required />
+              </label>
+              <label className="contact-field">
+                <span>Correo electrónico</span>
+                <input autoComplete="email" name="email" type="email" placeholder="nombre@empresa.com" required />
+              </label>
+              <label className="contact-field">
+                <span>Organización <span className="contact-optional">(opcional)</span></span>
+                <input autoComplete="organization" name="organization" placeholder="Nombre de tu empresa" />
+              </label>
+              <label className="contact-field">
+                <span>¿Qué te interesa?</span>
+                <select name="interest" defaultValue="" required>
+                  <option value="" disabled>Selecciona un tema</option>
+                  <option>Soluciones HSEQ</option>
+                  <option>Soluciones para RRHH</option>
+                  <option>Bienestar para equipos</option>
+                  <option>Productos</option>
+                  <option>Otro tema</option>
+                </select>
+              </label>
+              <label className="contact-field contact-field-message">
+                <span>Cuéntanos un poco más</span>
+                <textarea name="message" placeholder="¿Qué necesita tu equipo?" rows="4" required />
+              </label>
+              <div className="contact-form-footer">
+                <p>Se abrirá tu aplicación de correo para que revises y envíes el mensaje.</p>
+                <button className="contact-submit" type="submit">
+                  <span>Preparar correo</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12h15m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </form>
           </div>
         </section>
       </main>
