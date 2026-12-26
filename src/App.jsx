@@ -857,13 +857,6 @@ export default function App() {
             <CartIcon />
             {cartCount > 0 && <span className="cart-count" aria-hidden="true">{cartCount}</span>}
           </button>
-          <a className="button button-dark header-cta" href="#acceso-empresas">
-            <svg className="header-cta-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3.5" y="5" width="17" height="16" rx="2" />
-              <path d="M7.5 3.5v4M16.5 3.5v4M3.5 9.5h17M8 13h3M8 16.5h3M14 13h2" />
-            </svg>
-            <span className="header-cta-label">Solicitar propuesta</span>
-          </a>
         </div>
       </header>
 
