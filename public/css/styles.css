@@ -2606,10 +2606,12 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
   z-index: 35;
   right: calc(24px + env(safe-area-inset-right, 0px));
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  gap: 12px;
-  max-width: calc(100vw - 32px);
+  width: 60px;
+  height: 60px;
   min-height: 60px;
-  padding: 0 24px;
+  padding: 0;
+  gap: 0;
+  max-width: calc(100vw - 32px);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .26);
   border-radius: 999px;
@@ -2644,8 +2646,8 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
 }
 .floating-whatsapp > * { position: relative; z-index: 1; }
 .floating-whatsapp svg {
-  width: 19px;
-  height: 19px;
+  width: 23px;
+  height: 23px;
   flex: 0 0 auto;
   fill: none;
   stroke: currentColor;
@@ -2653,7 +2655,6 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
   stroke-linejoin: round;
   stroke-width: 1.7;
 }
-.floating-whatsapp-arrow { margin-left: 3px; }
 @keyframes whatsapp-shine {
   0%, 62% { left: -60%; }
   100% { left: 125%; }
@@ -2666,9 +2667,10 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
   .floating-whatsapp {
     right: calc(16px + env(safe-area-inset-right, 0px));
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 56px;
+    height: 56px;
     min-height: 56px;
-    padding-inline: 19px;
-    font-size: 13px;
+    padding: 0;
   }
 }
 

@@ -1387,13 +1387,13 @@ export default function App() {
         href={WHATSAPP_PROPOSAL_URL}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Solicitar propuesta por WhatsApp"
+        title="Solicitar propuesta por WhatsApp"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.2-4.4a8.2 8.2 0 1 1 15.5-3.9Z" />
           <path d="M9 8.4c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.5c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.7-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2.8-.5 1.1-.4.4-1 .6-1.6.5-1.1-.2-2.2-.7-3.2-1.5-.9-.7-1.6-1.7-2.1-2.7-.5-1-.5-2-.1-2.6Z" />
         </svg>
-        <span className="floating-whatsapp-label">Solicitar propuesta por WhatsApp</span>
-        <span className="floating-whatsapp-arrow" aria-hidden="true">↗</span>
       </a>
 
       <PortalDialog
