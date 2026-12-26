@@ -70,6 +70,9 @@ h1, h2, h3, p { margin-top: 0; }
 .service-management { background: #e9e9df; }
 .service-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
 .service-icon { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(45,76,53,.17); border-radius: 50%; color: #57745b; font-size: 17px; }
+.service-icon .role-icon-svg { width: 20px; height: 20px; }
+.service-photo { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 15px; border-radius: 8px; object-fit: cover; }
+.service-card .service-photo + h3 { margin-top: 16px; }
 .service-number { color: #939c92; font-size: 10px; letter-spacing: .12em; }
 .service-card h3 { position: relative; z-index: 2; margin: 27px 0 7px; font: 700 18px var(--font-display); letter-spacing: -.03em; }
 .service-card p { position: relative; z-index: 2; margin-bottom: 16px; color: #727c74; font-size: 11px; }
@@ -2796,4 +2799,13 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
 @media (prefers-reduced-motion: reduce) {
   .main-nav.is-open { animation: none; }
   .main-nav a, .main-nav a::before { transition: none; }
+}
+
+.information-card-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
 }

@@ -1,0 +1,16 @@
+Service-card photos
+
+The following photographs are from Unsplash and are used under the Unsplash License:
+https://unsplash.com/license
+
+salud-visual.jpg - nrd: https://unsplash.com/photos/white-eye-testing-machine-aMmDIsdnUro
+bienestar-relajacion.jpg - Massage a Domicile: https://unsplash.com/photos/massage-is-being-administered-to-a-persons-back-nMVUTY8_gGw
+cuidado-facial.jpg - engin akyurt: https://unsplash.com/photos/woman-lying-on-blue-towel-with-white-cream-on-face-g-m8EDc4X6Q
+jornadas-salud.jpg - Nappy: https://unsplash.com/photos/a-doctor-showing-a-patient-something-on-the-tablet-J5UTvRgse7Q
+optometria-corporativa.jpg - Joao Melo: https://unsplash.com/photos/a-close-up-of-a-pair-of-medical-equipment--OpWKFHA_yQ
+spa-antiestres.jpg - Jakub Klucky: https://unsplash.com/photos/massage-therapist-giving-a-back-massage-7yeqemd-p90
+conferencias.jpg - Alexandre Pellaes: https://unsplash.com/photos/speaker-on-stage-addressing-large-audience-6vAjp0pscX0
+reclutamiento.jpg - Mina Rad: https://unsplash.com/photos/a-man-and-a-woman-shaking-hands-in-front-of-a-laptop-qFSQFSmfZkA
+donacion-sangre.jpg - Nguyen Hiep: https://unsplash.com/photos/healthcare-worker-drawing-blood-2rNHliX6XHk
+
+growth-shampoo.jpeg is an existing project asset.

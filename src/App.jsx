@@ -2,6 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import rrhhTeamPhoto from "./assets/images/audiences/rrhh-team.jpg";
 import sgSstTeamPhoto from "./assets/images/audiences/sg-sst-team.jpg";
 import hseqTeamPhoto from "./assets/images/audiences/hseq-team.jpg";
+import planningVideo from "./assets/videos/planeacion.mp4";
+import participationVideo from "./assets/videos/participacion.mp4";
+import trackingVideo from "./assets/videos/trazabilidad.mp4";
 
 const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`;
 
@@ -10,6 +13,8 @@ const services = [
     icon: "◉",
     title: "Salud visual",
     description: "Jornadas de optometría y orientación visual, con acceso a monturas y lentes.",
+    image: publicAsset("images/services/salud-visual.jpg"),
+    imageAlt: "Paciente durante un examen de la vista con equipo optométrico.",
     features: ["Examen según condiciones comerciales", "Fórmula asociada a la compra", "Alcance por validar"],
     style: "service-visual",
     art: "art-eye",
@@ -18,6 +23,8 @@ const services = [
     icon: "❋",
     title: "Bienestar y relajación",
     description: "Experiencias de cuidado personal y pausas de bienestar para los equipos.",
+    image: publicAsset("images/services/bienestar-relajacion.jpg"),
+    imageAlt: "Terapeuta realizando un masaje de espalda.",
     features: ["Gafas con calor, masaje, aire y música", "Masaje sobre la ropa", "Opción de infrarrojo"],
     style: "service-relax",
     art: "art-flower",
@@ -26,6 +33,8 @@ const services = [
     icon: "✦",
     title: "Cuidado facial y corporal",
     description: "Tecnologías de cuidado ofrecidas con protocolos y personal competente.",
+    image: publicAsset("images/services/cuidado-facial.jpg"),
+    imageAlt: "Persona recibiendo un tratamiento facial.",
     features: ["Cámara capilar y LED facial", "Parafina y bioimpedancia", "Consentimiento informado"],
     style: "service-care",
     art: "art-care",
@@ -34,10 +43,65 @@ const services = [
     icon: "⌁",
     title: "Cuidado capilar",
     description: "Línea de cuidado para acompañar la rutina en casa.",
+    image: publicAsset("images/products/growth-shampoo.jpeg"),
+    imageAlt: "Producto de cuidado capilar: shampoo fortalecedor.",
     features: ["Shampoo Crecimiento & Fortalecimiento", "Mascarilla Nutrición & Reparación", "Tónico Extra Crecimiento por validar"],
     style: "service-products",
     art: "art-bottle",
     href: "#productos",
+  },
+  {
+    iconName: "calendar",
+    title: "Jornadas de salud empresarial",
+    description: "Jornadas de salud para equipos y organizaciones.",
+    image: publicAsset("images/services/jornadas-salud.jpg"),
+    imageAlt: "Profesional de salud orientando a un paciente.",
+    style: "service-management",
+    art: "art-calendar",
+  },
+  {
+    iconName: "eye",
+    title: "Exámenes de Optometría corporativos",
+    description: "Exámenes de optometría coordinados para organizaciones.",
+    image: publicAsset("images/services/optometria-corporativa.jpg"),
+    imageAlt: "Equipo optométrico utilizado para examinar la visión.",
+    style: "service-visual",
+    art: "art-eye",
+  },
+  {
+    iconName: "spa",
+    title: "Exclusiva terapia y spa antiestrés",
+    description: "Terapia y spa antiestrés para los equipos.",
+    image: publicAsset("images/services/spa-antiestres.jpg"),
+    imageAlt: "Terapeuta realizando un masaje en un servicio de spa.",
+    style: "service-relax",
+    art: "art-flower",
+  },
+  {
+    iconName: "presentation",
+    title: "Conferencias",
+    description: "Conferencias para organizaciones y equipos de trabajo.",
+    image: publicAsset("images/services/conferencias.jpg"),
+    imageAlt: "Conferencista frente a una audiencia.",
+    style: "service-management",
+    art: "art-calendar",
+  },
+  {
+    iconName: "people",
+    title: "Reclutamiento de capital humano",
+    description: "Procesos de reclutamiento de capital humano.",
+    image: publicAsset("images/services/reclutamiento.jpg"),
+    imageAlt: "Entrevista laboral entre dos personas.",
+    style: "service-care",
+    art: "art-care",
+  },
+  {
+    iconName: "blood",
+    title: "Donación de Sangre",
+    description: "Servicio de donación de sangre para organizaciones.",
+    image: publicAsset("images/services/donacion-sangre.jpg"),
+    imageAlt: "Profesional de salud realizando una extracción de sangre.",
+    style: "service-products",
   },
 ];
 
@@ -161,14 +225,17 @@ const hseqPillars = [
   {
     title: "Planeación",
     description: "Calendario anual de campañas, jornadas y actividades de promoción.",
+    video: planningVideo,
   },
   {
     title: "Participación",
     description: "Convocatoria, inscripción, recordatorios y medición de asistencia.",
+    video: participationVideo,
   },
   {
     title: "Trazabilidad",
     description: "Actas, evidencias, indicadores agregados y oportunidades de mejora.",
+    video: trackingVideo,
   },
 ];
 
@@ -426,6 +493,17 @@ function InformationCard({ item, index }) {
   return (
     <article className="information-card">
       <span className="information-card-index">{item.label ?? String(index + 1).padStart(2, "0")}</span>
+      {item.video && (
+        <video
+          className="information-card-video"
+          src={item.video}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label={`Video: ${item.title}`}
+        />
+      )}
+
       <h3>{item.title}</h3>
       <p>{item.description}</p>
     </article>
@@ -457,6 +535,35 @@ function RoleIcon({ name }) {
       <>
         <path d="M32 52 12 33C1 20 17 8 28 20l4 4 4-4c11-12 27 0 16 13z" />
         <path d="M12 33h12l5-9 8 19 5-10h10" />
+      </>
+    ),
+    calendar: (
+      <>
+        <rect x="10" y="13" width="44" height="42" rx="5" />
+        <path d="M20 8v10M44 8v10M10 25h44M32 31v16M24 39h16" />
+      </>
+    ),
+    eye: (
+      <>
+        <path d="M5 32s10-15 27-15 27 15 27 15-10 15-27 15S5 32 5 32z" />
+        <circle cx="32" cy="32" r="7" />
+      </>
+    ),
+    spa: (
+      <>
+        <path d="M32 43C21 32 24 19 32 9c8 10 11 23 0 34zM29 43C16 44 9 37 7 28c10-1 19 3 22 15zM35 43c13 1 20-6 22-15-10-1-19 3-22 15zM18 53h28" />
+      </>
+    ),
+    presentation: (
+      <>
+        <rect x="8" y="10" width="48" height="34" rx="3" />
+        <path d="M32 44v10M22 55h20M17 35l10-10 8 7 12-13" />
+      </>
+    ),
+    blood: (
+      <>
+        <path d="M32 7C26 19 17 27 17 39a15 15 0 0 0 30 0C47 27 38 19 32 7z" />
+        <path d="M32 32v14M25 39h14" />
       </>
     ),
   };
@@ -498,20 +605,35 @@ function ServiceCard({ service, index }) {
   return (
     <article className={`service-card ${service.style}`}>
       <div className="service-top">
-        <span className="service-icon" aria-hidden="true">{service.icon}</span>
+        <span className="service-icon" aria-hidden="true">
+          {service.iconName ? <RoleIcon name={service.iconName} /> : service.icon}
+        </span>
         <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
       </div>
+      {service.image && (
+        <img
+          className="service-photo"
+          src={service.image}
+          alt={service.imageAlt}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       <h3>{service.title}</h3>
       <p>{service.description}</p>
-      <ul>{service.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+      {service.features?.length > 0 && (
+        <ul>{service.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+      )}
       <a href={service.href ?? "#portales"} className="card-link">Conocer más <span aria-hidden="true">↗</span></a>
-      <div className={`card-art ${service.art}`} aria-hidden="true">
-        {service.art === "art-flower" && <span>✳</span>}
-        {service.art === "art-care" && <><span /><i /></>}
-        {service.art === "art-bottle" && <><span /><i /></>}
-        {service.art === "art-calendar" && <><span>+</span><i /><b /></>}
-        {service.art === "art-eye" && <span />}
-      </div>
+      {service.art && (
+        <div className={`card-art ${service.art}`} aria-hidden="true">
+          {service.art === "art-flower" && <span>✳</span>}
+          {service.art === "art-care" && <><span /><i /></>}
+          {service.art === "art-bottle" && <><span /><i /></>}
+          {service.art === "art-calendar" && <><span>+</span><i /><b /></>}
+          {service.art === "art-eye" && <span />}
+        </div>
+      )}
     </article>
   );
 }
