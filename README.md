@@ -40,7 +40,24 @@ npm start
 
 El sitio se publica en [https://jecortes23-dev.github.io/Inyectando_salud/](https://jecortes23-dev.github.io/Inyectando_salud/) mediante GitHub Actions. Cada actualización en `main` compila el proyecto y publica `dist`; también se puede iniciar el flujo manualmente desde la pestaña Actions.
 
-Los cuatro portales contienen datos ilustrativos y acciones de demostración. No hay cuentas, persistencia ni reservas reales. El formulario de contacto abre la aplicación de correo de la persona con un mensaje preparado para `johncorts@hotmail.com`; la persona debe revisarlo y enviarlo, y el sitio no almacena esos datos. La sección de productos muestra siete artículos a $77.000 cada uno. El carrito aplica $277.000 al agregar una unidad de cada producto facial y $197.000 por tres unidades capilares combinadas; no se procesan pedidos ni pagos.
+Los cuatro portales contienen datos ilustrativos y acciones de demostración. No hay cuentas, persistencia ni reservas reales. El formulario de contacto abre la aplicación de correo de la persona con un mensaje preparado para `johncorts@hotmail.com`; la persona debe revisarlo y enviarlo, y el sitio no almacena esos datos. La sección de productos muestra siete artículos a $77.000 cada uno. El carrito aplica $277.000 al agregar una unidad de cada producto facial y $197.000 por tres unidades capilares combinadas.
+
+## Pedidos contraentrega
+
+El carrito incluye datos de entrega y registra pedidos con pago contraentrega. Al iniciar el servidor por primera vez, si existe el archivo previo `data/pedidos.csv`, sus pedidos se migran al nuevo formato del panel.
+
+El panel privado está disponible en `/admin`. Allí se consultan los datos de despacho y se filtran pedidos por cliente, teléfono, ciudad y estado; cada pedido se puede mover entre Pendiente, En proceso y Realizado. Los pedidos se almacenan en `data/pedidos.json`, fuera de los archivos públicos del sitio. El administrador debe configurar `ADMIN_PASSWORD` en el servidor:
+
+```powershell
+$env:ADMIN_PASSWORD = "usa-una-clave-larga-y-unica"
+npm start
+```
+
+El panel crea una sesión protegida por cookie y no expone archivos de pedidos al comprador. Los pedidos se registran únicamente cuando el navegador puede conectarse a este servidor; no se guardan en el almacenamiento local ni se descargan CSV al cliente.
+
+El acceso administrativo bloquea nuevos intentos desde la misma IP tras cinco contraseñas incorrectas durante 15 minutos y responde con `429` y `Retry-After`. Este límite es en memoria; en producción detrás de un proxy o con varias instancias, añade también limitación de intentos en el proxy o proveedor de alojamiento.
+
+GitHub Pages solo publica archivos estáticos y no ejecuta `server.js`. Para aceptar pedidos y usar el panel en producción, se debe alojar la aplicación con Node.js en un servicio con HTTPS y almacenamiento persistente, configurando `ADMIN_PASSWORD` como secreto del servicio. El modo `npm run dev` sirve la interfaz de desarrollo, no la API de pedidos.
 
 ## Alcance responsable
 

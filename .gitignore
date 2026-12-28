@@ -1,5 +1,6 @@
 node_modules/
 dist/
+data/
 
 # skills:start
 /.agents/skills/design-taste-frontend

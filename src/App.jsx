@@ -732,8 +732,21 @@ function SocialLinks({ className, onNavigate }) {
   );
 }
 
-function CartDialog({ items, dialogRef, onClose, onChangeQuantity, onRemove }) {
+function CartDialog({ items, dialogRef, onClose, onChangeQuantity, onRemove, onPlaceOrder, onOrderCompleted, active }) {
   const pricing = calculateCartPricing(items);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [orderResult, setOrderResult] = useState(null);
+  const [submitError, setSubmitError] = useState("");
+
+  useEffect(() => {
+    if (!active) {
+      setCheckoutOpen(false);
+      setOrderResult(null);
+      setSubmitting(false);
+      setSubmitError("");
+    }
+  }, [active]);
 
   return (
     <dialog
@@ -796,11 +809,354 @@ function CartDialog({ items, dialogRef, onClose, onChangeQuantity, onRemove }) {
               </div>
             </div>
             <p className="cart-note">El combo facial requiere una unidad de cada producto facial; el capilar se activa con 3 unidades combinadas de shampoo y mascarilla.</p>
-            <button className="button button-outline cart-continue" type="button" onClick={onClose}>Seguir viendo productos</button>
+            {checkoutOpen ? (
+              orderResult ? (
+                <div className="checkout-success" role="status">
+                  <span className="checkout-success-icon" aria-hidden="true">✓</span>
+                  <div>
+                    <h3>Pedido recibido</h3>
+                    <p>
+                      Hola {orderResult.customer.name}, registramos el pedido <strong>{orderResult.orderId}</strong>.
+                      Entrega: {orderResult.customer.address}, {orderResult.customer.city}.
+                      Total contraentrega: <strong>{formatPrice(orderResult.total)}</strong>.
+                    </p>
+                    <button
+                      className="button button-green checkout-success-action"
+                      type="button"
+                      onClick={() => {
+                        onOrderCompleted();
+                        onClose();
+                      }}
+                    >
+                      Finalizar
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form
+                  className="checkout-form"
+                  onSubmit={async (event) => {
+                    event.preventDefault();
+                    const formData = new FormData(event.currentTarget);
+                    const getValue = (name) => String(formData.get(name) ?? "").trim();
+                    setSubmitting(true);
+                    setSubmitError("");
+                    try {
+                      const result = await onPlaceOrder({
+                        customer: {
+                          name: getValue("name"),
+                          phone: getValue("phone"),
+                          email: getValue("email"),
+                          address: getValue("address"),
+                          city: getValue("city"),
+                          neighborhood: getValue("neighborhood"),
+                          notes: getValue("notes"),
+                        },
+                      });
+                      setOrderResult(result);
+                    } catch (error) {
+                      setSubmitError(error.message);
+                    } finally {
+                      setSubmitting(false);
+                    }
+                  }}
+                >
+                  <div className="checkout-heading">
+                    <div>
+                      <Eyebrow>DATOS DE ENTREGA</Eyebrow>
+                      <h3>Finalizar pedido</h3>
+                    </div>
+                    <span className="checkout-cod">Paga al recibir</span>
+                  </div>
+                  <div className="checkout-fields">
+                    <label className="checkout-field checkout-field-wide">
+                      <span>Nombre completo</span>
+                      <input name="name" autoComplete="name" placeholder="Ej. Ana Gómez" required />
+                    </label>
+                    <label className="checkout-field">
+                      <span>Teléfono / WhatsApp</span>
+                      <input name="phone" autoComplete="tel" inputMode="tel" placeholder="Ej. 300 123 4567" required />
+                    </label>
+                    <label className="checkout-field">
+                      <span>Correo electrónico</span>
+                      <input name="email" type="email" autoComplete="email" placeholder="ana@correo.com" required />
+                    </label>
+                    <label className="checkout-field checkout-field-wide">
+                      <span>Dirección de entrega</span>
+                      <input name="address" autoComplete="street-address" placeholder="Dirección, torre y apartamento" required />
+                    </label>
+                    <label className="checkout-field">
+                      <span>Ciudad</span>
+                      <input name="city" autoComplete="address-level2" placeholder="Ciudad" required />
+                    </label>
+                    <label className="checkout-field">
+                      <span>Barrio</span>
+                      <input name="neighborhood" autoComplete="address-level3" placeholder="Barrio" />
+                    </label>
+                    <label className="checkout-field checkout-field-wide">
+                      <span>Notas de entrega <small>(opcional)</small></span>
+                      <textarea name="notes" rows="3" placeholder="Referencias, horario u indicaciones" />
+                    </label>
+                  </div>
+                  {submitError && <p className="checkout-error" role="alert">{submitError}</p>}
+                  <div className="checkout-actions">
+                    <button className="button button-outline" type="button" onClick={() => setCheckoutOpen(false)}>Volver</button>
+                    <button className="button button-green" type="submit" disabled={submitting}>
+                      {submitting ? "Registrando pedido…" : "Confirmar pedido"}
+                    </button>
+                  </div>
+                </form>
+              )
+            ) : (
+              <div className="cart-actions">
+                <button className="button button-outline cart-continue" type="button" onClick={onClose}>Seguir viendo productos</button>
+                <button className="button button-green cart-checkout" type="button" onClick={() => setCheckoutOpen(true)}>Finalizar pago</button>
+              </div>
+            )}
           </>
         )}
       </div>
     </dialog>
+  );
+}
+
+async function adminRequest(url, options = {}) {
+  const response = await fetch(url, {
+    ...options,
+    headers: { "Content-Type": "application/json", ...options.headers },
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "No se pudo completar la solicitud.");
+  return result;
+}
+
+function AdminDashboard() {
+  const [authenticated, setAuthenticated] = useState(null);
+  const [orders, setOrders] = useState([]);
+  const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
+  const [dashboardError, setDashboardError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [filter, setFilter] = useState("Todos");
+  const [search, setSearch] = useState("");
+  const [updatingOrder, setUpdatingOrder] = useState("");
+
+  async function loadOrders() {
+    setLoading(true);
+    setDashboardError("");
+    try {
+      const result = await adminRequest("/api/admin/orders");
+      setOrders(result.orders);
+    } catch (error) {
+      setDashboardError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    adminRequest("/api/admin/session")
+      .then(({ authenticated: isAuthenticated }) => {
+        setAuthenticated(isAuthenticated);
+        if (isAuthenticated) loadOrders();
+      })
+      .catch((error) => {
+        setAuthenticated(false);
+        setLoginError(error.message);
+      });
+  }, []);
+
+  async function signIn(event) {
+    event.preventDefault();
+    setLoginError("");
+    setLoading(true);
+    try {
+      await adminRequest("/api/admin/login", {
+        method: "POST",
+        body: JSON.stringify({ password }),
+      });
+      setPassword("");
+      setAuthenticated(true);
+      await loadOrders();
+    } catch (error) {
+      setLoginError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function changeStatus(orderId, status) {
+    setUpdatingOrder(orderId);
+    setDashboardError("");
+    try {
+      const result = await adminRequest(`/api/admin/orders/${encodeURIComponent(orderId)}/status`, {
+        method: "PATCH",
+        body: JSON.stringify({ status }),
+      });
+      setOrders((current) => current.map((order) => order.id === orderId ? result.order : order));
+    } catch (error) {
+      setDashboardError(error.message);
+    } finally {
+      setUpdatingOrder("");
+    }
+  }
+
+  async function signOut() {
+    try {
+      await adminRequest("/api/admin/logout", { method: "POST", body: "{}" });
+      setAuthenticated(false);
+      setOrders([]);
+    } catch (error) {
+      setDashboardError(error.message);
+    }
+  }
+
+  if (authenticated === null) {
+    return <main className="admin-shell"><p className="admin-loading">Cargando acceso de administración…</p></main>;
+  }
+
+  if (!authenticated) {
+    return (
+      <main className="admin-shell">
+        <section className="admin-login">
+          <a className="admin-back-link" href="/">← Volver a la tienda</a>
+          <Eyebrow>PANEL DE OPERACIONES</Eyebrow>
+          <h1>Administración de pedidos</h1>
+          <p>Ingresa con la clave administrativa para gestionar pedidos y datos de despacho.</p>
+          <form onSubmit={signIn}>
+            <label className="checkout-field">
+              <span>Contraseña de administrador</span>
+              <input
+                autoComplete="current-password"
+                type="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              />
+            </label>
+            {loginError && <p className="admin-error" role="alert">{loginError}</p>}
+            <button className="button button-green" type="submit" disabled={loading}>
+              {loading ? "Validando…" : "Ingresar al panel"}
+            </button>
+          </form>
+        </section>
+      </main>
+    );
+  }
+
+  const counts = {
+    total: orders.length,
+    pending: orders.filter((order) => order.status === "Pendiente").length,
+    processing: orders.filter((order) => order.status === "En proceso").length,
+    completed: orders.filter((order) => order.status === "Realizado").length,
+  };
+  const filteredOrders = orders.filter((order) => {
+    const matchesStatus = filter === "Todos" || order.status === filter;
+    const searchable = [
+      order.id,
+      order.customer.name,
+      order.customer.phone,
+      order.customer.email,
+      order.customer.address,
+      order.customer.city,
+    ].join(" ").toLocaleLowerCase("es");
+    return matchesStatus && searchable.includes(search.trim().toLocaleLowerCase("es"));
+  });
+
+  return (
+    <main className="admin-shell">
+      <header className="admin-topbar">
+        <a className="admin-back-link" href="/">← INYECTANDO SALUD</a>
+        <button className="button button-outline" type="button" onClick={signOut}>Cerrar sesión</button>
+      </header>
+      <section className="admin-content">
+        <div className="admin-title-row">
+          <div>
+            <Eyebrow>DESPACHOS Y VENTAS</Eyebrow>
+            <h1>Pedidos</h1>
+            <p>Revisa los datos de entrega y avanza cada solicitud hasta completar el despacho.</p>
+          </div>
+          <button className="button button-outline admin-refresh" type="button" onClick={loadOrders} disabled={loading}>
+            {loading ? "Actualizando…" : "Actualizar"}
+          </button>
+        </div>
+        <div className="admin-stats" aria-label="Resumen de pedidos">
+          {[
+            ["Todos", counts.total, "Pedidos recibidos"],
+            ["Pendiente", counts.pending, "Pendientes"],
+            ["En proceso", counts.processing, "En proceso"],
+            ["Realizado", counts.completed, "Realizados"],
+          ].map(([key, value, label]) => (
+            <button className={`admin-stat${filter === key ? " is-selected" : ""}`} type="button" key={key} onClick={() => setFilter(key)}>
+              <strong>{value}</strong><span>{label}</span>
+            </button>
+          ))}
+        </div>
+        <div className="admin-toolbar">
+          <label className="admin-search">
+            <span className="sr-only">Buscar pedido, cliente, teléfono o ciudad</span>
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar por cliente, pedido, teléfono o ciudad" />
+          </label>
+          <label className="admin-filter">
+            <span>Estado</span>
+            <select value={filter} onChange={(event) => setFilter(event.target.value)}>
+              {["Todos", "Pendiente", "En proceso", "Realizado"].map((status) => <option key={status}>{status}</option>)}
+            </select>
+          </label>
+        </div>
+        {dashboardError && <p className="admin-error" role="alert">{dashboardError}</p>}
+        {!loading && filteredOrders.length === 0 ? (
+          <div className="admin-empty">
+            <h2>{orders.length ? "No hay resultados" : "Aún no hay pedidos"}</h2>
+            <p>{orders.length ? "Prueba otra búsqueda o estado." : "Los pedidos confirmados desde la tienda aparecerán aquí."}</p>
+          </div>
+        ) : (
+          <div className="admin-order-list">
+            {filteredOrders.map((order) => (
+              <article className="admin-order" key={order.id}>
+                <div className="admin-order-head">
+                  <div>
+                    <span className="admin-order-id">{order.id}</span>
+                    <span className="admin-order-date">{new Date(order.createdAt).toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" })}</span>
+                  </div>
+                  <label className="admin-status-field">
+                    <span className="sr-only">Estado de pedido {order.id}</span>
+                    <select
+                      value={order.status}
+                      disabled={updatingOrder === order.id}
+                      onChange={(event) => changeStatus(order.id, event.target.value)}
+                    >
+                      {["Pendiente", "En proceso", "Realizado"].map((status) => <option key={status}>{status}</option>)}
+                    </select>
+                  </label>
+                </div>
+                <div className="admin-order-grid">
+                  <section className="admin-order-section">
+                    <h2>Cliente y entrega</h2>
+                    <p><strong>{order.customer.name}</strong></p>
+                    <p><a href={`tel:${order.customer.phone}`}>{order.customer.phone}</a></p>
+                    <p><a href={`mailto:${order.customer.email}`}>{order.customer.email}</a></p>
+                    <p>{order.customer.address}{order.customer.neighborhood ? `, ${order.customer.neighborhood}` : ""}<br />{order.customer.city}</p>
+                    {order.customer.notes && <p className="admin-order-note"><strong>Indicaciones:</strong> {order.customer.notes}</p>}
+                  </section>
+                  <section className="admin-order-section">
+                    <h2>Artículos</h2>
+                    <ul className="admin-items">
+                      {order.items.map((item) => (
+                        <li key={item.id}>{item.quantity} × {item.name} <span>{formatPrice(item.unitPrice * item.quantity)}</span></li>
+                      ))}
+                    </ul>
+                    <p className="admin-payment">Pago: {order.paymentMethod}</p>
+                    {order.pricing.comboSavings > 0 && <p className="admin-discount">Descuento: − {formatPrice(order.pricing.comboSavings)}</p>}
+                    <p className="admin-order-total"><span>Total a recaudar</span><strong>{formatPrice(order.pricing.total)}</strong></p>
+                  </section>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
   );
 }
 
@@ -923,10 +1279,35 @@ export default function App() {
     setCartItems((current) => Object.fromEntries(Object.entries(current).filter(([id]) => id !== productId)));
   }
 
+  async function placeCartOrder({ customer }) {
+    const orderPayload = {
+      customer,
+      items: cartLines.map(({ product, quantity }) => ({
+        id: product.id,
+        quantity,
+      })),
+    };
+    const response = await fetch("/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(orderPayload),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.error || "No se pudo registrar el pedido. Intenta de nuevo más tarde.");
+    }
+    showToast("Pedido confirmado para pago contraentrega.");
+    return { orderId: result.orderId, customer, total: calculateCartPricing(cartLines).total };
+  }
+
   function showToast(message) {
     setToast(message);
     window.clearTimeout(toastTimer.current);
     toastTimer.current = window.setTimeout(() => setToast(""), 3200);
+  }
+
+  if (window.location.pathname === "/admin" || window.location.pathname === "/admin/") {
+    return <AdminDashboard />;
   }
 
   return (
@@ -986,9 +1367,13 @@ export default function App() {
         <section className="hero" id="inicio">
           <div className="hero-copy">
             <Eyebrow>SERVICIOS DE SALUD Y SEGURIDAD OCUPACIONAL</Eyebrow>
-            <h1 className="hero-title" aria-label="Bienestar corporativo">
-              <span className="hero-title-image" aria-hidden="true">
-                <img className="hero-title-art" src={publicAsset("images/hero/title-texture.png")} alt="" width="590" height="148" />
+            <h1 className="hero-title">
+              <span className="hero-title-line">BIENESTAR</span>
+              <span
+                className="hero-title-line hero-title-photo"
+                style={{ "--hero-title-photo": `url("${rrhhTeamPhoto}")` }}
+              >
+                CORPORATIVO
               </span>
             </h1>
             <p className="hero-lead">Inyectando salud, un aplicativo perfecto para automatizar las tareas.</p>
@@ -1376,6 +1761,7 @@ export default function App() {
         <div className="footer-bottom section-wrap">
           <span>© 2026 INYECTANDO SALUD · Todos los derechos reservados</span>
           <span>Una mirada integral al bienestar empresarial</span>
+          <a className="footer-admin-link" href="/admin">Administración</a>
         </div>
         <p className="legal-note section-wrap">
           Los servicios de bienestar aquí descritos son complementarios y no sustituyen evaluaciones médicas ocupacionales ni otras actividades reguladas del SG-SST. La prestación de cada servicio está sujeta a la verificación de habilitaciones, competencias profesionales y requisitos aplicables.
@@ -1403,11 +1789,14 @@ export default function App() {
         onAction={() => showToast("Esta función estará disponible próximamente en la plataforma.")}
       />
       <CartDialog
+        active={cartOpen}
         items={cartLines}
         dialogRef={cartDialogRef}
         onClose={closeCart}
         onChangeQuantity={changeCartQuantity}
         onRemove={removeFromCart}
+        onPlaceOrder={placeCartOrder}
+        onOrderCompleted={() => setCartItems({})}
       />
       <div className={`toast${toast ? " is-visible" : ""}`} role="status" aria-live="polite">{toast}</div>
     </>
