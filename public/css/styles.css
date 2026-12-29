@@ -126,13 +126,11 @@ h1, h2, h3, p { margin-top: 0; }
 .portal-open { margin-top: auto; padding-top: 18px; font-size: 10px; }.portal-open i { margin-left: 10px; font-style: normal; color: #668359; font-size: 15px; }
 .prototype-note { display: flex; align-items: center; gap: 8px; color: #818a83; font-size: 10px; margin: 19px 0 0; }.prototype-note span { color: #789267; font-size: 14px; }
 
-.about-section { min-height: 330px; margin-bottom: 95px; background: #e8ede4; border-radius: 7px; padding: 50px 63px; display: grid; grid-template-columns: .8fr 1.3fr 45px; align-items: center; gap: 48px; }
+.about-section { min-height: 330px; margin-bottom: 95px; background: #e8ede4; border-radius: 7px; padding: 50px 63px; display: grid; grid-template-columns: .8fr 1.3fr; align-items: center; gap: 48px; }
 .about-mark { display: flex; flex-direction: column; align-items: flex-start; gap: 19px; color: #738171; font-size: 9px; letter-spacing: .14em; line-height: 1.7; }
 .large-mark { width: 64px; height: 64px; border-radius: 50% 50% 50% 12px; }.large-mark span { width: 5px; height: 24px; }.large-mark span:nth-child(2) { height: 16px; }
 .about-copy h2 { margin-top: 16px; font-size: 35px; }
 .about-copy > p { max-width: 515px; margin: 14px 0 0; color: #6d786f; font-size: 12px; line-height: 1.8; }
-.about-link { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid #b9c5b4; border-radius: 50%; color: #55734e; font-size: 19px; transition: background .2s; }
-.about-link:hover { background: #d8e3d2; }
 
 .site-footer { background: #17231e; color: #f3f5ef; padding: 39px 0 20px; }
 .footer-main { display: flex; align-items: center; justify-content: space-between; padding-bottom: 32px; }
@@ -200,7 +198,7 @@ h1, h2, h3, p { margin-top: 0; }
   .service-grid, .portal-grid { grid-template-columns: repeat(2, 1fr); }
   .service-card { min-height: 310px; }
   .platform-inner { gap: 40px; }
-  .about-section { padding: 40px; grid-template-columns: .65fr 1.4fr 40px; gap: 25px; }
+  .about-section { padding: 40px; grid-template-columns: .65fr 1.4fr; gap: 25px; }
 }
 @media (max-width: 620px) {
   .section-wrap { width: calc(100% - 38px); }
@@ -236,10 +234,9 @@ h1, h2, h3, p { margin-top: 0; }
   .portal-card { min-height: 258px; padding: 16px 13px; }
   .portal-icon { margin-bottom: 17px; }.portal-card strong { font-size: 15px; }
   .portal-card > span:not(.portal-icon):not(.portal-arrow) { font-size: 9px; }
-  .about-section { margin-bottom: 64px; min-height: unset; padding: 29px 24px; grid-template-columns: 1fr 38px; gap: 22px 10px; }
+  .about-section { margin-bottom: 64px; min-height: unset; padding: 29px 24px; grid-template-columns: 1fr; gap: 22px 10px; }
   .about-mark { grid-column: 1 / -1; flex-direction: row; align-items: center; }.large-mark { width: 45px; height: 45px; }
   .about-copy { grid-column: 1; }.about-copy h2 { font-size: 29px; }.about-copy > p { font-size: 11px; }
-  .about-link { grid-column: 2; grid-row: 2; align-self: end; }
   .footer-main { align-items: flex-start; flex-direction: column; gap: 19px; }
   .footer-bottom { flex-direction: column; gap: 9px; line-height: 1.6; }
   .dialog-shell { padding: 36px 20px 25px; }.dialog-heading h2 { font-size: 21px; }
@@ -453,8 +450,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-
   50% { transform: translateY(-5px); }
 }
 .brand-footer .brand-wordmark { width: min(190px, 48vw); }
-.about-link { border-color: rgba(179, 240, 199, .35); color: var(--lime); }
-.about-link:hover { background: rgba(160, 245, 191, .12); }
 .site-footer { border-top: 1px solid rgba(155, 226, 187, .13); background: #050e0b; }
 .footer-main > p { color: #a2b7ab; }
 .footer-bottom { border-top-color: rgba(189, 226, 201, .13); color: #81968b; }
@@ -649,8 +644,6 @@ a:focus-visible, button:focus-visible { outline-color: #9c7840; }
 }
 .about-mark { color: #887b66; }
 .about-logo { filter: brightness(0) saturate(100%) drop-shadow(0 0 14px rgba(146, 111, 53, .16)); }
-.about-link { border-color: rgba(143, 111, 59, .35); color: #8a6b3e; }
-.about-link:hover { background: rgba(184, 150, 91, .12); }
 
 .site-footer { border-top-color: rgba(255, 255, 255, .08); background: #292621; }
 .brand-footer .brand-wordmark { filter: brightness(0) invert(1); }
@@ -1684,8 +1677,6 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
 }
 .about-mark { color: #496b7f; }
 .about-logo { filter: brightness(0) saturate(100%) drop-shadow(0 0 14px rgba(48, 147, 184, .18)); }
-.about-link { border-color: rgba(35, 122, 164, .4); color: #1478a9; }
-.about-link:hover { background: rgba(75, 177, 207, .12); }
 
 .site-footer { border-top-color: rgba(255, 255, 255, .12); background: #0b2947; }
 .brand-footer .brand-wordmark { filter: brightness(0) invert(1); }
@@ -1841,7 +1832,6 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
 }
 .product-add-button:hover { background: #15547a; transform: translateY(-1px); }
 .product-add-button span { font-size: 18px; line-height: 1; }
-.products-price-note { margin: 24px 0 0; color: #496579; font-size: 12px; text-align: center; }
 .combo-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: -6px 0 25px; }
 .combo-offer {
   display: grid;
@@ -1859,6 +1849,19 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
 .combo-offer p { margin: 0 0 4px; color: #365a72; font-size: 12px; line-height: 1.45; }
 .combo-offer small { color: #4b6679; font-size: 11px; line-height: 1.4; }
 .combo-offer > strong { color: #155d83; font-size: clamp(17px, 1.7vw, 23px); white-space: nowrap; }
+.combo-offer-with-image { grid-template-columns: 68px minmax(0, 1fr) auto; }
+.combo-offer-image {
+  display: block;
+  grid-column: 1;
+  grid-row: 1;
+  width: 68px;
+  height: 68px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.combo-add-button { min-height: 34px; margin-top: 9px; padding-inline: 11px; font-size: 11px; }
+.combo-offer-with-image > div { grid-column: 2; }
+.combo-offer-with-image > strong { grid-column: 3; }
 
 .cart-dialog {
   width: min(690px, calc(100% - 28px));
@@ -1995,6 +1998,8 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
 @media (max-width: 560px) {
   .products-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .combo-offers { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .combo-offer-with-image { grid-template-columns: 54px minmax(0, 1fr) auto; gap: 8px; padding: 13px; }
+  .combo-offer-image { width: 54px; height: 54px; }
   .product-image-wrap { aspect-ratio: 3 / 4; }
   .product-copy { padding: 17px; }
   .product-copy h3 { font-size: 19px; }
@@ -2168,6 +2173,10 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 13px;
 }
+.audience-grid .information-card {
+  overflow: hidden;
+  transition: transform .28s ease, box-shadow .28s ease;
+}
 .information-card {
   min-width: 0;
   padding: 22px 20px;
@@ -2196,6 +2205,24 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
   color: #526b7c;
   font-size: 12px;
   line-height: 1.75;
+}
+.audience-grid .information-card-image {
+  display: block;
+  width: calc(100% + 40px);
+  aspect-ratio: 16 / 10;
+  margin: -22px -20px 16px;
+  border-radius: 11px 11px 8px 8px;
+  filter: saturate(1.08) contrast(1.03);
+  object-fit: cover;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .35s ease;
+}
+.audience-grid .information-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(28, 72, 98, .14);
+}
+.audience-grid .information-card:hover .information-card-image {
+  filter: saturate(1.18) contrast(1.06);
+  transform: scale(1.06);
 }
 .content-section {
   padding-top: 84px;
@@ -2272,9 +2299,17 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
 }
 .experience-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .experience-grid .information-card { padding: 17px 15px; }
+.experience-grid .information-card-image {
+  display: block;
+  width: calc(100% + 30px);
+  aspect-ratio: 16 / 10;
+  margin: -17px -15px 14px;
+  border-radius: 11px 11px 7px 7px;
+  object-fit: cover;
+}
 .experience-grid .information-card h3 { font-size: 14px; }
 .experience-grid .information-card p { font-size: 11px; }
-.experience-note, .operation-note {
+.operation-note {
   margin: 20px 0 0;
   color: #536c7d;
   font-size: 12px;

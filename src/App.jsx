@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import rrhhTeamPhoto from "./assets/images/audiences/rrhh-team.jpg";
-import sgSstTeamPhoto from "./assets/images/audiences/sg-sst-team.jpg";
 import hseqTeamPhoto from "./assets/images/audiences/hseq-team.jpg";
+import rrhhTeamPhoto from "./assets/images/audiences/rrhh-team.jpg";
 import planningVideo from "./assets/videos/planeacion.mp4";
 import participationVideo from "./assets/videos/participacion.mp4";
 import trackingVideo from "./assets/videos/trazabilidad.mp4";
@@ -45,7 +44,7 @@ const services = [
     description: "Línea de cuidado para acompañar la rutina en casa.",
     image: publicAsset("images/products/growth-shampoo.jpeg"),
     imageAlt: "Producto de cuidado capilar: shampoo fortalecedor.",
-    features: ["Shampoo Crecimiento & Fortalecimiento", "Mascarilla Nutrición & Reparación", "Tónico Extra Crecimiento por validar"],
+    features: ["Shampoo Crecimiento & Fortalecimiento", "Mascarilla Nutrición & Reparación", "Tónico Capilar Extra Crecimiento"],
     style: "service-products",
     art: "art-bottle",
     href: "#productos",
@@ -131,6 +130,14 @@ const products = [
     price: PRODUCT_UNIT_PRICE,
   },
   {
+    id: "tonico-extra-crecimiento",
+    name: "Tónico Capilar Extra Crecimiento",
+    category: "Capilar",
+    description: "Tónico capilar para incorporar a la rutina de cuidado. Presentación e ingredientes por confirmar.",
+    image: publicAsset("images/products/hair-tonic-growth.jpeg"),
+    price: PRODUCT_UNIT_PRICE,
+  },
+  {
     id: "protector-solar",
     name: "Protector solar SPF 50",
     category: "Facial",
@@ -202,23 +209,54 @@ const audienceCards = [
   {
     title: "Personas",
     description: "Cuidado, educación, acceso y una experiencia cercana.",
+    image: publicAsset("images/services/salud-visual.jpg"),
+    imageAlt: "Una persona recibe una valoración visual durante una jornada de salud.",
   },
   {
     title: "Empresas",
     description: "Programas organizados, cobertura y trazabilidad.",
+    image: rrhhTeamPhoto,
+    imageAlt: "Un equipo diverso de una empresa se reúne para planear iniciativas de bienestar.",
   },
   {
     title: "HSEQ y RRHH",
     description: "Información útil para decidir y mejorar.",
+    image: hseqTeamPhoto,
+    imageAlt: "Un equipo HSEQ con elementos de protección revisa información en una planta de trabajo.",
   },
 ];
 
 const serviceJourney = [
-  { title: "Recepción", description: "Registro, información y consentimiento." },
-  { title: "Salud visual", description: "Valoración por personal competente y orientación." },
-  { title: "Pausa de bienestar", description: "Experiencia de relajación y cuidado personal." },
-  { title: "Educación", description: "Recomendaciones generales y hábitos saludables." },
-  { title: "Cierre", description: "Encuesta, indicadores agregados y próximos pasos." },
+  {
+    title: "Recepción",
+    description: "Registro, información y consentimiento.",
+    image: publicAsset("images/services/jornadas-salud.jpg"),
+    imageAlt: "Profesional de salud explica información a una persona durante la recepción.",
+  },
+  {
+    title: "Salud visual",
+    description: "Valoración por personal competente y orientación.",
+    image: publicAsset("images/services/salud-visual.jpg"),
+    imageAlt: "Persona recibe una valoración visual con equipo optométrico.",
+  },
+  {
+    title: "Pausa de bienestar",
+    description: "Experiencia de relajación y cuidado personal.",
+    image: publicAsset("images/services/bienestar-relajacion.jpg"),
+    imageAlt: "Profesional realiza un masaje de bienestar en la espalda.",
+  },
+  {
+    title: "Educación",
+    description: "Recomendaciones generales y hábitos saludables.",
+    image: publicAsset("images/services/conferencias.jpg"),
+    imageAlt: "Conferencista comparte información ante un auditorio.",
+  },
+  {
+    title: "Cierre",
+    description: "Encuesta, indicadores agregados y próximos pasos.",
+    image: publicAsset("images/services/reclutamiento.jpg"),
+    imageAlt: "Profesional y colaborador conversan para acordar los próximos pasos.",
+  },
 ];
 
 const hseqPillars = [
@@ -379,40 +417,6 @@ const portals = [
   },
 ];
 
-const roleAccess = [
-  {
-    label: "RRHH",
-    title: "Talento humano",
-    description: "Personas sanas, motivadas y comprometidas.",
-    icon: "people",
-    image: rrhhTeamPhoto,
-    portal: "rrhh",
-  },
-  {
-    label: "SG-SST",
-    title: "Seguridad y salud",
-    description: "Prevención, cultura de autocuidado y entornos de trabajo más seguros.",
-    icon: "helmet",
-    image: sgSstTeamPhoto,
-    portal: "hseq",
-  },
-  {
-    label: "HSEQ",
-    title: "Gestión integral",
-    description: "Bienestar, seguridad, salud, calidad y sostenibilidad en un solo aliado.",
-    icon: "shield",
-    image: hseqTeamPhoto,
-    portal: "hseq",
-  },
-  {
-    label: "BIENESTAR",
-    title: "Colaboradores",
-    description: "Consulta tus beneficios, reservas y próximas citas.",
-    icon: "heart",
-    portal: "colaboradores",
-  },
-];
-
 const portalData = {
   hseq: {
     name: "Portal HSEQ",
@@ -492,6 +496,15 @@ function SectionHeading({ eyebrow, title, highlight, description }) {
 function InformationCard({ item, index }) {
   return (
     <article className="information-card">
+      {item.image && (
+        <img
+          className="information-card-image"
+          src={item.image}
+          alt={item.imageAlt}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       <span className="information-card-index">{item.label ?? String(index + 1).padStart(2, "0")}</span>
       {item.video && (
         <video
@@ -575,32 +588,6 @@ function RoleIcon({ name }) {
   );
 }
 
-function RoleAccessCard({ access, onSelect }) {
-  return (
-    <button
-      className={`role-access-card${access.image ? " has-photo" : ""}`}
-      type="button"
-      aria-label={`Abrir acceso ${access.label}: ${access.title}`}
-      onClick={() => onSelect(access.portal)}
-    >
-      {access.image && (
-        <span className="role-card-photo" aria-hidden="true">
-          <img src={access.image} alt="" />
-        </span>
-      )}
-      <span className="role-card-content">
-        <span className="role-icon-shell"><RoleIcon name={access.icon} /></span>
-        <span className="role-card-copy">
-          <strong>{access.label}</strong>
-          <span className="role-card-title">{access.title}</span>
-          <span className="role-card-description">{access.description}</span>
-        </span>
-        <span className="role-card-arrow" aria-hidden="true">↗</span>
-      </span>
-    </button>
-  );
-}
-
 function ServiceCard({ service, index }) {
   return (
     <article className={`service-card ${service.style}`}>
@@ -624,7 +611,7 @@ function ServiceCard({ service, index }) {
       {service.features?.length > 0 && (
         <ul>{service.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
       )}
-      <a href={service.href ?? "#portales"} className="card-link">Conocer más <span aria-hidden="true">↗</span></a>
+      {service.href && <a href={service.href} className="card-link">Ver productos <span aria-hidden="true">↗</span></a>}
       {service.art && (
         <div className={`card-art ${service.art}`} aria-hidden="true">
           {service.art === "art-flower" && <span>✳</span>}
@@ -674,7 +661,10 @@ function ProductCard({ product, onAdd }) {
         <img className="product-image" src={product.image} alt={product.name} loading="lazy" />
       </div>
       <div className="product-copy">
-        <div className="product-meta"><span>{product.category}</span><span>{product.size}</span></div>
+        <div className="product-meta">
+          <span>{product.category}</span>
+          {product.size && <span>{product.size}</span>}
+        </div>
         <h3>{product.name}</h3>
         <p>{product.description}</p>
         <div className="product-buy-row">
@@ -808,7 +798,7 @@ function CartDialog({ items, dialogRef, onClose, onChangeQuantity, onRemove, onP
                 <strong>{formatPrice(pricing.total)}</strong>
               </div>
             </div>
-            <p className="cart-note">El combo facial requiere una unidad de cada producto facial; el capilar se activa con 3 unidades combinadas de shampoo y mascarilla.</p>
+            <p className="cart-note">El combo facial requiere una unidad de cada producto facial; el capilar se activa con 3 unidades combinadas de shampoo, mascarilla y tónico.</p>
             {checkoutOpen ? (
               orderResult ? (
                 <div className="checkout-success" role="status">
@@ -1265,6 +1255,18 @@ export default function App() {
     showToast(`${product.name} agregado al carrito.`);
   }
 
+  function addComboToCart(category) {
+    const comboProducts = products.filter((product) => product.category === category);
+    setCartItems((current) => comboProducts.reduce(
+      (next, product) => {
+        next[product.id] = (next[product.id] ?? 0) + 1;
+        return next;
+      },
+      { ...current },
+    ));
+    showToast(`Combo ${category.toLowerCase()} agregado al carrito. Puedes ajustar las unidades allí.`);
+  }
+
   function changeCartQuantity(productId, change) {
     setCartItems((current) => {
       const quantity = (current[productId] ?? 0) + change;
@@ -1379,7 +1381,7 @@ export default function App() {
             <p className="hero-lead">Inyectando salud, un aplicativo perfecto para automatizar las tareas.</p>
             <p className="hero-description">Más agilidad en la vinculación, mayor productividad y menos pérdidas para tu operación.</p>
             <div className="hero-actions">
-              <a className="button button-green" href="#acceso-empresas"><span aria-hidden="true">✧</span> Solicitar propuesta <span aria-hidden="true">→</span></a>
+              <a className="button button-green" href="#contacto"><span aria-hidden="true">✧</span> Solicitar propuesta <span aria-hidden="true">→</span></a>
               <a className="button button-outline hero-secondary-action" href="#soluciones"><span aria-hidden="true">◈</span> Ver soluciones</a>
             </div>
             <ul className="hero-icon-legend" aria-label="Significado de los iconos de la portada">
@@ -1392,24 +1394,6 @@ export default function App() {
             <img className="hero-scene" src={publicAsset("images/hero/hologram.svg")} alt="Iconos holográficos de HSEQ, productividad, prevención, salud visual, colaboradores y bienestar." />
             <div className="hero-logo-orb" aria-hidden="true">
               <img className="hero-logo-image" src={publicAsset("images/brand/hologram.png")} alt="" />
-            </div>
-          </div>
-        </section>
-
-        <section className="role-access" id="accesos" aria-label="Accesos para empresas">
-          <div className="role-access-business" id="acceso-empresas">
-            <div className="role-access-heading">
-              <Eyebrow>PARA EMPRESAS</Eyebrow>
-              <p>Soluciones de bienestar, prevención y gestión.</p>
-            </div>
-            <div className="role-access-grid role-access-grid-business">
-              {roleAccess.slice(0, 3).map((access) => (
-                <RoleAccessCard
-                  access={access}
-                  key={access.label}
-                  onSelect={(portalId) => setSelectedPortal(portalData[portalId])}
-                />
-              ))}
             </div>
           </div>
         </section>
@@ -1484,7 +1468,6 @@ export default function App() {
             <div className="experience-grid">
               {serviceJourney.map((item, index) => <InformationCard item={{ ...item, label: `0${index + 1}` }} index={index} key={item.title} />)}
             </div>
-            <p className="experience-note">La diferencia está en diseñar una experiencia medible, amable y fácil de coordinar, no en vender una actividad aislada.</p>
           </div>
         </section>
 
@@ -1497,21 +1480,41 @@ export default function App() {
               description="Productos para el cuidado capilar y facial, con ingredientes y presentaciones para acompañarte cada día."
             />
             <div className="combo-offers" aria-label="Combos con precio especial">
-              <article className="combo-offer">
+              <article className="combo-offer combo-offer-with-image">
+                <img
+                  className="combo-offer-image"
+                  src={publicAsset("images/products/facial-combo.jpeg")}
+                  alt="Los cinco productos faciales: sérum de aloe vera, contorno de ojos, tónico de arroz, protector solar y mascarilla de arcilla blanca."
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div>
                   <span className="combo-offer-label">FACIAL · 5 PRODUCTOS</span>
                   <h3>Combo facial</h3>
                   <p>Una unidad de cada producto facial.</p>
                   <small>Ahorras {formatPrice(5 * PRODUCT_UNIT_PRICE - FACIAL_COMBO_PRICE)} frente al precio individual.</small>
+                  <button className="product-add-button combo-add-button" type="button" onClick={() => addComboToCart("Facial")}>
+                    <span aria-hidden="true">+</span> Agregar combo
+                  </button>
                 </div>
                 <strong>{formatPrice(FACIAL_COMBO_PRICE)}</strong>
               </article>
-              <article className="combo-offer">
+              <article className="combo-offer combo-offer-with-image">
+                <img
+                  className="combo-offer-image"
+                  src={publicAsset("images/products/hair-care-combo.jpeg")}
+                  alt="Shampoo de crecimiento y mascarilla capilar representativos del combo."
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div>
                   <span className="combo-offer-label">CAPILAR · 3 UNIDADES</span>
                   <h3>Combo capilar</h3>
-                  <p>Combina shampoo y mascarilla como prefieras.</p>
+                  <p>Combina shampoo, mascarilla y tónico como prefieras.</p>
                   <small>Ahorras {formatPrice(3 * PRODUCT_UNIT_PRICE - HAIR_COMBO_PRICE)} frente al precio individual.</small>
+                  <button className="product-add-button combo-add-button" type="button" onClick={() => addComboToCart("Capilar")}>
+                    <span aria-hidden="true">+</span> Agregar combo
+                  </button>
                 </div>
                 <strong>{formatPrice(HAIR_COMBO_PRICE)}</strong>
               </article>
@@ -1519,7 +1522,6 @@ export default function App() {
             <div className="products-grid">
               {products.map((product) => <ProductCard key={product.id} product={product} onAdd={addToCart} />)}
             </div>
-            <p className="products-price-note">Cada producto cuesta {formatPrice(PRODUCT_UNIT_PRICE)}. Agrega los artículos al carrito y el precio especial se aplicará al completar un combo.</p>
           </div>
         </section>
 
@@ -1659,7 +1661,6 @@ export default function App() {
             <h2>Que cuidar a las personas<br /><span>sea parte de cada empresa.</span></h2>
             <p>Un aliado estratégico para HSEQ y RRHH: cercano para el colaborador, organizado para la empresa y medible para la dirección.</p>
           </div>
-          <a className="about-link" href="#portales" aria-label="Explorar la plataforma">↗</a>
         </section>
 
         <section className="contact-section section-wrap" id="contacto" aria-labelledby="contact-title">
@@ -1755,12 +1756,9 @@ export default function App() {
           <a className="brand brand-footer" href="#inicio">
             <img className="brand-wordmark" src={publicAsset("images/brand/wordmark.png")} alt="INYECTANDO SALUD" width="852" height="67" />
           </a>
-          <p>Bienestar que conecta<br />personas y empresas.</p>
-          <a href="#portales">Conoce la plataforma <span aria-hidden="true">↗</span></a>
         </div>
         <div className="footer-bottom section-wrap">
           <span>© 2026 INYECTANDO SALUD · Todos los derechos reservados</span>
-          <span>Una mirada integral al bienestar empresarial</span>
           <a className="footer-admin-link" href="./cookies.html">Política de cookies</a>
           <a className="footer-admin-link" href="/admin">Administración</a>
         </div>
