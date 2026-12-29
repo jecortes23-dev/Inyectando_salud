@@ -1761,6 +1761,7 @@ export default function App() {
         <div className="footer-bottom section-wrap">
           <span>© 2026 INYECTANDO SALUD · Todos los derechos reservados</span>
           <span>Una mirada integral al bienestar empresarial</span>
+          <a className="footer-admin-link" href="./cookies.html">Política de cookies</a>
           <a className="footer-admin-link" href="/admin">Administración</a>
         </div>
         <p className="legal-note section-wrap">
