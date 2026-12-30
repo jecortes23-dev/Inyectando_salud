@@ -1042,14 +1042,12 @@ body::before { display: none; }
   border-right: 1px solid rgba(64, 57, 47, .28);
 }
 .brand-emblem {
+  display: block;
   width: 54px;
   height: 54px;
   flex: 0 0 auto;
-  fill: none;
-  stroke: #26241f;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  object-fit: contain;
+  filter: brightness(.35) contrast(2);
 }
 .brand-wordmark { width: clamp(190px, 18vw, 276px); }
 .brand-registered {
@@ -2934,4 +2932,102 @@ a:focus-visible, button:focus-visible { outline-color: #1683b8; }
   object-fit: cover;
   border-radius: 8px;
   margin-bottom: 16px;
+}
+
+.hero-scene-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-scene .holo-topic { transition: filter .2s ease; }
+.hero-scene .holo-topic:hover,
+.hero-scene .holo-topic:focus-visible { filter: drop-shadow(0 0 9px rgba(215, 247, 255, .9)); }
+
+.topic-dialog {
+  width: min(540px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(86vh, 680px);
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid rgba(201, 239, 247, .38);
+  border-radius: 22px;
+  color: #edf8fa;
+  background: linear-gradient(145deg, rgba(20, 49, 62, .96), rgba(11, 30, 42, .94));
+  box-shadow: 0 30px 100px rgba(4, 17, 26, .42), inset 0 1px rgba(255, 255, 255, .16);
+  backdrop-filter: blur(24px) saturate(135%);
+}
+.topic-dialog[open] { animation: topic-dialog-enter .32s cubic-bezier(.2, .75, .2, 1) both; }
+.topic-dialog::backdrop {
+  background: rgba(8, 24, 34, .54);
+  backdrop-filter: blur(8px);
+  animation: topic-backdrop-in .28s ease both;
+}
+.topic-dialog-content { position: relative; padding: 42px clamp(23px, 6vw, 42px) 34px; }
+.topic-dialog-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(214, 240, 244, .24);
+  border-radius: 50%;
+  color: #e6f4f6;
+  background: rgba(224, 246, 249, .09);
+  font-size: 24px;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.topic-dialog-close:hover { background: rgba(224, 246, 249, .2); transform: rotate(90deg); }
+.topic-dialog-heading { display: flex; align-items: center; gap: 16px; padding-right: 35px; }
+.topic-dialog-symbol {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  place-items: center;
+  border: 1px solid rgba(151, 225, 238, .43);
+  border-radius: 17px;
+  color: #b7eef3;
+  background: linear-gradient(140deg, rgba(126, 212, 230, .2), rgba(225, 200, 145, .1));
+  box-shadow: 0 0 24px rgba(99, 197, 217, .14), inset 0 1px rgba(255, 255, 255, .18);
+  font-size: 25px;
+}
+.topic-dialog-category { margin: 0 0 5px; color: #a9d8df; font-size: 11px; letter-spacing: .12em; }
+.topic-dialog-heading h2 { margin: 0; color: #f2f8f6; font: 700 clamp(25px, 6vw, 34px)/1.1 var(--font-display); letter-spacing: -.035em; }
+.topic-dialog-intro { margin: 24px 0 20px; color: #d3e2e4; font-size: 15px; line-height: 1.65; }
+.topic-dialog-points { display: grid; gap: 12px; margin: 0; padding: 18px 0 0; border-top: 1px solid rgba(204, 235, 239, .18); list-style: none; }
+.topic-dialog-points li { position: relative; padding-left: 22px; color: #c5d8dc; font-size: 13px; line-height: 1.55; }
+.topic-dialog-points li::before {
+  position: absolute;
+  top: .55em;
+  left: 1px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #91d6df;
+  border-radius: 50%;
+  background: rgba(145, 214, 223, .18);
+  content: "";
+}
+.topic-dialog-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
+.topic-dialog-actions .button { min-height: 43px; gap: 11px; }
+.topic-dialog-actions > span { color: #9eb9be; font-size: 11px; }
+@keyframes topic-dialog-enter {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes topic-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 560px) {
+  .topic-dialog-content { padding: 39px 22px 26px; }
+  .topic-dialog-intro { margin-top: 20px; font-size: 14px; }
+  .topic-dialog-points li { font-size: 12px; }
+  .topic-dialog-actions { align-items: flex-start; flex-direction: column; gap: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topic-dialog[open], .topic-dialog::backdrop { animation: none; }
+  .hero-scene .holo-topic, .topic-dialog-close { transition: none; }
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" class="hero-scene" viewBox="0 0 960 720" preserveAspectRatio="xMidYMid slice" fill="none" role="group" aria-label="Temas de bienestar. Usa Tab y Enter para consultar cada tema.">
   <defs>
     <linearGradient id="glass" x1="30" y1="40" x2="920" y2="690" gradientUnits="userSpaceOnUse">
       <stop stop-color="#343b41"/>
@@ -55,6 +55,8 @@
         letter-spacing: .1px;
       }
       .holo-icon-label-long { font-size: 11px; letter-spacing: 0; }
+      .holo-topic { cursor: pointer; outline: none; }
+      .holo-topic:focus-visible rect { stroke: #fff; stroke-width: 4; }
       @keyframes holo-orbit {
         from { transform: rotate(0deg); }
         to { transform: rotate(360deg); }
@@ -95,7 +97,7 @@
   <path d="M480 164v382" stroke="#fff" stroke-opacity=".14" stroke-dasharray="3 11"/>
 
   <g class="holo-orbit">
-    <g transform="translate(161 283) rotate(-8 69 57)">
+    <g class="holo-topic" data-topic-id="hseq" transform="translate(191 283) rotate(-8 69 57)" role="button" tabindex="0" aria-label="Abrir información sobre HSEQ">
       <g class="holo-orbit-card">
         <g filter="url(#small-glow)">
           <rect width="138" height="114" rx="21" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
@@ -104,7 +106,7 @@
         <text class="holo-icon-label" x="69" y="19">HSEQ</text>
       </g>
     </g>
-    <g transform="translate(292 75) rotate(7 63 48)">
+    <g class="holo-topic" data-topic-id="productividad" transform="translate(417 72) rotate(7 63 48)" role="button" tabindex="0" aria-label="Abrir información sobre productividad">
       <g class="holo-orbit-card">
         <g filter="url(#small-glow)">
           <rect width="126" height="96" rx="20" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".74" stroke-width="2"/>
@@ -113,7 +115,7 @@
         <text class="holo-icon-label holo-icon-label-long" x="63" y="19" textLength="108" lengthAdjust="spacingAndGlyphs">PRODUCTIVIDAD</text>
       </g>
     </g>
-    <g transform="translate(540 68) rotate(8 65 55)">
+    <g class="holo-topic" data-topic-id="prevencion" transform="translate(635 285) rotate(8 65 55)" role="button" tabindex="0" aria-label="Abrir información sobre prevención">
       <g class="holo-orbit-card">
         <g filter="url(#small-glow)">
           <rect width="130" height="110" rx="21" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
@@ -123,7 +125,7 @@
         <text class="holo-icon-label" x="65" y="19">PREVENCIÓN</text>
       </g>
     </g>
-    <g transform="translate(664 290) rotate(-7 66 50)">
+    <g class="holo-topic" data-topic-id="salud-visual" transform="translate(569 445) rotate(-7 66 50)" role="button" tabindex="0" aria-label="Abrir información sobre salud visual">
       <g class="holo-orbit-card">
         <g filter="url(#small-glow)">
           <rect width="132" height="100" rx="20" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
@@ -133,7 +135,7 @@
         <text class="holo-icon-label" x="66" y="19">SALUD VISUAL</text>
       </g>
     </g>
-    <g transform="translate(288 505) rotate(7 67 52)">
+    <g class="holo-topic" data-topic-id="colaboradores" transform="translate(258 443) rotate(7 67 52)" role="button" tabindex="0" aria-label="Abrir información sobre colaboradores">
       <g class="holo-orbit-card">
         <g filter="url(#small-glow)">
           <rect width="134" height="104" rx="20" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
@@ -143,7 +145,7 @@
         <text class="holo-icon-label holo-icon-label-long" x="67" y="19" textLength="116" lengthAdjust="spacingAndGlyphs">COLABORADORES</text>
       </g>
     </g>
-    <g transform="translate(537 506) rotate(-7 68 51)">
+    <g class="holo-topic" data-topic-id="bienestar" transform="translate(412 509) rotate(-7 68 51)" role="button" tabindex="0" aria-label="Abrir información sobre bienestar">
       <g class="holo-orbit-card">
         <g filter="url(#small-glow)">
           <rect width="136" height="102" rx="20" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
@@ -151,6 +153,28 @@
           <path d="M40 52h15l7-12 10 24 8-12h14" stroke="url(#metal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
         <text class="holo-icon-label" x="68" y="19">BIENESTAR</text>
+      </g>
+    </g>
+    <g class="holo-topic" data-topic-id="sst" transform="translate(255 133) rotate(-6 70 52)" role="button" tabindex="0" aria-label="Abrir información sobre SST">
+      <g class="holo-orbit-card">
+        <g filter="url(#small-glow)">
+          <rect width="140" height="104" rx="20" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
+          <path d="m70 28 31 12v20c0 18-12 30-31 40-19-10-31-22-31-40V40z" stroke="url(#metal)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M70 42v29m-13-14h26" stroke="url(#metal)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <text class="holo-icon-label" x="70" y="19">SST</text>
+      </g>
+    </g>
+    <g class="holo-topic" data-topic-id="rrhh" transform="translate(565 133) rotate(7 70 52)" role="button" tabindex="0" aria-label="Abrir información sobre RRHH">
+      <g class="holo-orbit-card">
+        <g filter="url(#small-glow)">
+          <rect width="140" height="104" rx="20" fill="url(#panel)" stroke="url(#metal)" stroke-opacity=".8" stroke-width="2"/>
+          <circle cx="70" cy="43" r="10" stroke="url(#metal)" stroke-width="3"/>
+          <circle cx="47" cy="48" r="7" stroke="url(#metal)" stroke-width="2.5"/>
+          <circle cx="93" cy="48" r="7" stroke="url(#metal)" stroke-width="2.5"/>
+          <path d="M50 78c0-12 8-20 20-20s20 8 20 20M32 77c0-9 5-15 13-16m63 16c0-9-5-15-13-16" stroke="url(#metal)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <text class="holo-icon-label" x="70" y="19">RRHH</text>
       </g>
     </g>
   </g>

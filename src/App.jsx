@@ -4,8 +4,76 @@ import rrhhTeamPhoto from "./assets/images/audiences/rrhh-team.jpg";
 import planningVideo from "./assets/videos/planeacion.mp4";
 import participationVideo from "./assets/videos/participacion.mp4";
 import trackingVideo from "./assets/videos/trazabilidad.mp4";
+import heroScene from "../public/images/hero/hologram.svg?raw";
 
 const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
+const hologramTopics = [
+  {
+    id: "hseq",
+    title: "HSEQ",
+    category: "Gestión integral",
+    intro: "Apoya la coordinación de iniciativas de bienestar junto a los equipos de HSEQ.",
+    points: ["Planeación de campañas y jornadas.", "Seguimiento de participación y cobertura.", "Complementa, no reemplaza, la gestión ni las obligaciones del sistema."],
+    href: "#soluciones-hseq",
+  },
+  {
+    id: "productividad",
+    title: "Productividad",
+    category: "Organización del trabajo",
+    intro: "Organiza las actividades de bienestar para que sean más sencillas de coordinar y consultar.",
+    points: ["Centraliza la información de jornadas y actividades.", "Facilita el seguimiento de participación.", "Ayuda a identificar oportunidades para mejorar la experiencia del equipo."],
+    href: "#soluciones",
+  },
+  {
+    id: "prevencion",
+    title: "Prevención",
+    category: "Cultura de cuidado",
+    intro: "Promueve hábitos saludables y espacios de sensibilización dentro de la organización.",
+    points: ["Campañas de autocuidado y hábitos saludables.", "Actividades de promoción y educación.", "Es un apoyo complementario a los programas de prevención de la empresa."],
+    href: "#soluciones-hseq",
+  },
+  {
+    id: "salud-visual",
+    title: "Salud visual",
+    category: "Cuidado visual",
+    intro: "Acerca jornadas de salud visual y opciones de orientación para los colaboradores.",
+    points: ["Coordinación de jornadas de optometría.", "Orientación sobre servicios y opciones disponibles.", "El alcance de cada jornada se confirma con la organización."],
+    href: "#soluciones",
+  },
+  {
+    id: "sst",
+    title: "SST",
+    category: "Seguridad y salud en el trabajo",
+    intro: "Facilita la coordinación de actividades complementarias de promoción y cuidado en el trabajo.",
+    points: ["Organización de jornadas y campañas.", "Apoyo al registro de actividades y participación.", "No sustituye evaluaciones médicas ni obligaciones del SG-SST."],
+    href: "#soluciones-hseq",
+  },
+  {
+    id: "rrhh",
+    title: "RRHH",
+    category: "Experiencia del colaborador",
+    intro: "Conecta a Recursos Humanos con actividades y beneficios pensados para las personas.",
+    points: ["Comunicación de actividades y beneficios.", "Apoyo a la coordinación de jornadas para los equipos.", "Una experiencia más clara para consultar opciones de bienestar."],
+    href: "#soluciones-rrhh",
+  },
+  {
+    id: "colaboradores",
+    title: "Colaboradores",
+    category: "Participación y acceso",
+    intro: "Acerca a cada persona las actividades y servicios disponibles en su organización.",
+    points: ["Consulta de jornadas y opciones de bienestar.", "Información clara para participar.", "Acceso sujeto a la programación de cada empresa."],
+    href: "#portales",
+  },
+  {
+    id: "bienestar",
+    title: "Bienestar",
+    category: "Cuidado cotidiano",
+    intro: "Reúne experiencias que acompañan el bienestar y el autocuidado en el entorno laboral.",
+    points: ["Pausas y experiencias de relajación.", "Actividades que pueden adaptarse a cada equipo.", "Servicios complementarios que no reemplazan la atención médica."],
+    href: "#soluciones",
+  },
+];
 
 const services = [
   {
@@ -1199,14 +1267,52 @@ function PortalDialog({ portal, dialogRef, onClose, onAction }) {
   );
 }
 
+function TopicDialog({ topic, dialogRef, onClose }) {
+  if (!topic) return <dialog className="topic-dialog" ref={dialogRef} />;
+
+  return (
+    <dialog
+      className="topic-dialog"
+      ref={dialogRef}
+      aria-labelledby="topic-dialog-title"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onClose={onClose}
+      onCancel={onClose}
+    >
+      <div className="topic-dialog-content">
+        <button className="topic-dialog-close" type="button" aria-label="Cerrar información" onClick={onClose}>×</button>
+        <div className="topic-dialog-heading">
+          <span className="topic-dialog-symbol" aria-hidden="true">✦</span>
+          <div>
+            <p className="topic-dialog-category">{topic.category}</p>
+            <h2 id="topic-dialog-title">{topic.title}</h2>
+          </div>
+        </div>
+        <p className="topic-dialog-intro">{topic.intro}</p>
+        <ul className="topic-dialog-points">
+          {topic.points.map((point) => <li key={point}>{point}</li>)}
+        </ul>
+        <div className="topic-dialog-actions">
+          <a className="button button-green" href={topic.href} onClick={onClose}>Explorar soluciones <span aria-hidden="true">↗</span></a>
+          <span>Desliza la escena y selecciona otro tema</span>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 export default function App() {
   const [selectedPortal, setSelectedPortal] = useState(null);
+  const [selectedTopic, setSelectedTopic] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [toast, setToast] = useState("");
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState({});
   const [contactVisible, setContactVisible] = useState(false);
   const dialogRef = useRef(null);
+  const topicDialogRef = useRef(null);
   const cartDialogRef = useRef(null);
   const toastTimer = useRef(null);
   const cartCount = Object.values(cartItems).reduce((total, quantity) => total + quantity, 0);
@@ -1219,6 +1325,12 @@ export default function App() {
       dialogRef.current.showModal();
     }
   }, [selectedPortal]);
+
+  useEffect(() => {
+    if (selectedTopic && topicDialogRef.current && !topicDialogRef.current.open) {
+      topicDialogRef.current.showModal();
+    }
+  }, [selectedTopic]);
 
   useEffect(() => {
     if (cartOpen && cartDialogRef.current && !cartDialogRef.current.open) {
@@ -1243,6 +1355,17 @@ export default function App() {
   function closePortal() {
     if (dialogRef.current?.open) dialogRef.current.close();
     setSelectedPortal(null);
+  }
+
+  function closeTopic() {
+    if (topicDialogRef.current?.open) topicDialogRef.current.close();
+    setSelectedTopic(null);
+  }
+
+  function openHologramTopic(target) {
+    const topicId = target.closest?.("[data-topic-id]")?.getAttribute("data-topic-id");
+    const topic = hologramTopics.find((item) => item.id === topicId);
+    if (topic) setSelectedTopic(topic);
   }
 
   function closeCart() {
@@ -1316,12 +1439,7 @@ export default function App() {
     <>
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="Inyectando Salud, inicio">
-          <svg className="brand-emblem" viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="32" cy="32" r="29" />
-            <rect x="17" y="13" width="30" height="38" rx="14" />
-            <circle cx="32" cy="19" r="3" />
-            <path d="M32 22v18M32 27 12 31M32 27l20 4M19 30l-7 11M45 30l7 11M32 40 22 53M32 40l10 13" />
-          </svg>
+          <img className="brand-emblem" src={publicAsset("images/brand/hologram.png")} alt="" aria-hidden="true" />
           <img className="brand-wordmark" src={publicAsset("images/brand/wordmark.png")} alt="INYECTANDO SALUD" width="852" height="67" />
           <span className="brand-registered" aria-hidden="true">®</span>
         </a>
@@ -1391,7 +1509,17 @@ export default function App() {
             </ul>
           </div>
           <div className="hero-visual">
-            <img className="hero-scene" src={publicAsset("images/hero/hologram.svg")} alt="Iconos holográficos de HSEQ, productividad, prevención, salud visual, colaboradores y bienestar." />
+            <div
+              className="hero-scene-container"
+              onClick={(event) => openHologramTopic(event.target)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  openHologramTopic(event.target);
+                }
+              }}
+              dangerouslySetInnerHTML={{ __html: heroScene }}
+            />
             <div className="hero-logo-orb" aria-hidden="true">
               <img className="hero-logo-image" src={publicAsset("images/brand/hologram.png")} alt="" />
             </div>
@@ -1787,6 +1915,7 @@ export default function App() {
         onClose={closePortal}
         onAction={() => showToast("Esta función estará disponible próximamente en la plataforma.")}
       />
+      <TopicDialog topic={selectedTopic} dialogRef={topicDialogRef} onClose={closeTopic} />
       <CartDialog
         active={cartOpen}
         items={cartLines}
